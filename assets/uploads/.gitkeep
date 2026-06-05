@@ -1,0 +1,2 @@
+# This directory holds seller-uploaded product images.
+# Make sure it's writeable by the web server in production.

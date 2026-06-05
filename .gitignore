@@ -1,0 +1,17 @@
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Uploaded files (keep the directory via .gitkeep, ignore contents)
+assets/uploads/*
+!assets/uploads/.gitkeep
+
+# Logs
+*.log
+error_log
+
+# Local environment overrides (don't commit production credentials)
+config/db.local.php

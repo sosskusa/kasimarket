@@ -1,0 +1,31 @@
+# KasiMarket - Apache Configuration
+
+# Prevent directory listing
+Options -Indexes
+
+# Default file
+DirectoryIndex index.php index.html
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "\.(sql|md|env|gitignore)$">
+    Require all denied
+</FilesMatch>
+
+# Block direct access to includes/ and config/
+<FilesMatch "(auth|db|header|footer|admin-header|admin-footer)\.php$">
+    <If "%{REQUEST_URI} =~ m#^/(includes|config)/#">
+        Require all denied
+    </If>
+</FilesMatch>
+
+# PHP error display - turn OFF in production
+php_flag display_errors off
+php_value error_reporting "E_ALL & ~E_NOTICE & ~E_DEPRECATED"
